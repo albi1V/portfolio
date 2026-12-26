@@ -1,0 +1,17 @@
+/* Scroll choreography: the page remains readable without JavaScript. */
+.scroll-progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 9999; pointer-events: none; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #8de2cf, #a3a9f1); box-shadow: 0 0 16px #87dccc; }
+@media (prefers-reduced-motion: no-preference) {
+      .motion-ready .reveal { opacity: 0; transform: translate3d(0, 46px, 0); filter: blur(5px); transition: opacity .7s ease var(--reveal-delay, 0ms), transform .95s cubic-bezier(.16, 1, .3, 1) var(--reveal-delay, 0ms), filter .8s ease var(--reveal-delay, 0ms), clip-path .95s cubic-bezier(.16, 1, .3, 1) var(--reveal-delay, 0ms); }
+        .motion-ready .section-head.reveal {  filter: none; transform: translate3d(0, 55px, 0); }
+          .motion-ready .card.reveal { transform: perspective(1000px) translate3d(0, 70px, 0) rotateX(8deg) scale(.96); }
+            .motion-ready .reveal.is-visible, .motion-ready .reveal:focus-within { opacity: 1; transform: none; filter: none; clip-path: inset(0); }
+              .motion-ready .card.reveal.is-visible:hover { transform: translateY(-6px); transition-delay: 0ms; }
+                @media (min-width: 851px) { .motion-ready .portrait:not([hidden]), .motion-ready .hero-art { transform: translate3d(0, var(--portrait-shift, 0px), 0); } }
+}
+@media print { .scroll-progress { display: none; } .motion-ready .reveal { opacity: 1; transform: none; filter: none; clip-path: none; } }
+
+@media (prefers-reduced-motion: no-preference) { .motion-ready .section-head.reveal h2 { clip-path: inset(0 0 100% 0); transition: clip-path 1s cubic-bezier(.16, 1, .3, 1); } .motion-ready .section-head.reveal.is-visible h2 { clip-path: inset(0); } }
+@media print { .motion-ready .section-head.reveal h2 { clip-path: none; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .portrait { transition: scale .7s cubic-bezier(.2,.8,.2,1), box-shadow .7s ease; } .portrait:hover { filter: grayscale(.15) contrast(1.03) /* url(#portrait-wave) */ ; scale: 1.025; box-shadow: 0 20px 60px rgba(118,231,222,.25); } }
+@media (min-width: 851px) { .hero { position: relative; isolation: isolate; } .hero-copy { position: relative; z-index: 1; } .portrait:not([hidden]) { position: absolute; z-index: 0; right: 0; top: 50%; translate: 0 -50%; width: min(55%, 510px); max-width: none; border-radius: 0; opacity: .28; mask-image: radial-gradient(ellipse 70% 70% at 55% 50%, #000 22%, transparent 78%); } }
+/* @media screen and (prefers-reduced-motion: no-preference) { #hero-title { width:100%; clip-path:inset(-.18em 0 -.18em 0); } .name-reveal { display:block; white-space:nowrap; transform-origin:center center; animation:name-cinema 2.8s cubic-bezier(.22,1,.36,1) both; } @keyframes name-cinema { 0% { opacity:.35; transform:scaleX(1.55); letter-spacing:.16em; filter:blur(7px) drop-shadow(0 0 14px #38a5ff); } 25% { opacity:1; filter:blur(2px) drop-shadow(0 0 10px #38a5ff); } 75% { filter:blur(0) drop-shadow(0 0 4px rgba(80,160,255,.3)); } 100% { opacity:1; transform:scale(1); letter-spacing:-.065em; filter:none; } } } */

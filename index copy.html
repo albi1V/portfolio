@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albin Varghese | Software Engineer</title>
+<meta name="description" content="Albin Varghese's portfolio of software, AI and forecasting projects.">
+<style>
+:root { --ink:#172522; --paper:#efede3; --muted:#66716b; --line:#bfc8bc; --acid:#d8f080; --coral:#ef795f; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:Arial,Helvetica,sans-serif; }
+a { color:inherit; }
+a:focus-visible { outline:3px solid var(--coral); outline-offset:5px; }
+.wrap { width:min(1390px, 92%); margin:auto; }
+.topbar { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:24px 0; border-bottom:1px solid var(--ink); font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; }
+.brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.mark { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--ink); color:var(--acid); font-size:15px; letter-spacing:0; }
+nav { display:flex; flex-wrap:wrap; gap:28px; }
+nav a { text-decoration:none; border-bottom:1px solid transparent; padding:8px 0; }
+nav a:hover { border-color:currentColor; }
+.hero { display:grid; grid-template-columns:1.1fr .9fr; min-height:650px; border-bottom:1px solid var(--ink); }
+.hero-copy { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:64px 5vw 64px 0; }
+.eyebrow { display:flex; align-items:center; gap:12px; font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.eyebrow:before { content:""; width:32px; height:1px; background:currentColor; }
+h1 { margin:28px 0; font-family:Georgia,serif; font-size:clamp(64px,8.4vw,132px); font-weight:400; letter-spacing:-.075em; line-height:.87; }
+h1 em { color:#5d786b; font-weight:400; }
+.lead { max-width:480px; font-size:clamp(17px,1.6vw,22px); line-height:1.55; color:#42524a; }
+.button { display:inline-flex; align-items:center; gap:30px; margin-top:25px; padding:17px 21px; background:var(--ink); color:var(--paper); text-decoration:none; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+.button:hover { background:#38564a; }
+.hero-art { position:relative; overflow:hidden; background:var(--ink); color:var(--paper); display:grid; place-items:center; min-height:530px; }
+.hero-art:before, .hero-art:after { content:""; position:absolute; width:145%; height:1px; background:#52655b; transform:rotate(-31deg); }
+.hero-art:after { transform:rotate(31deg); }
+.orbit { position:relative; z-index:1; width:min(70%,420px); aspect-ratio:1; border:1px solid #8da49a; border-radius:50%; display:grid; place-items:center; }
+.orbit:before, .orbit:after { content:""; position:absolute; border:1px solid #637b6e; border-radius:50%; inset:11%; }
+.orbit:after { inset:23%; }
+.core { z-index:1; width:37%; aspect-ratio:1; border-radius:50%; background:var(--acid); color:var(--ink); display:grid; place-items:center; font-family:Georgia,serif; font-size:clamp(30px,4vw,55px); font-style:italic; }
+.tag { position:absolute; z-index:2; padding:9px 13px; background:var(--paper); color:var(--ink); font-size:11px; letter-spacing:.12em; font-weight:700; text-transform:uppercase; }
+.tag.one { top:13%; left:-12%; } .tag.two { right:-15%; top:47%; background:var(--coral); } .tag.three { left:8%; bottom:4%; background:var(--acid); }
+.art-note { position:absolute; bottom:25px; right:25px; text-align:right; font-size:10px; letter-spacing:.13em; text-transform:uppercase; line-height:1.6; color:#b8c9b9; }
+.ribbon { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:18px 0; font-size:11px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; border-bottom:1px solid var(--line); color:var(--muted); }
+section.content { padding:110px 0; }
+.section-head { display:grid; grid-template-columns:1fr 2fr; gap:30px; margin-bottom:68px; }
+.section-head h2 { max-width:760px; margin:0; font-family:Georgia,serif; font-size:clamp(44px,6vw,88px); line-height:.98; letter-spacing:-.055em; font-weight:400; }
+.section-head h2 em { color:#71877a; font-weight:400; }
+.rows { border-top:1px solid var(--ink); }
+.row { display:grid; grid-template-columns:80px 1fr 1fr 40px; align-items:start; gap:25px; padding:30px 0; border-bottom:1px solid var(--line); }
+.number { font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.12em; }
+.row h3 { margin:0; font-family:Georgia,serif; font-size:clamp(30px,4vw,48px); font-weight:400; letter-spacing:-.04em; }
+.row p { max-width:390px; margin:5px 0; line-height:1.6; color:#53635a; }
+.arrow { justify-self:end; font-size:24px; }
+.work { background:#dce5d4; }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.card { min-height:290px; padding:28px; background:var(--paper); display:flex; flex-direction:column; justify-content:space-between; border-top:4px solid var(--ink); }
+.card:nth-child(2) { border-color:var(--coral); } .card:nth-child(3) { border-color:#7c9f72; }
+.card small { color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+.card h3 { font-family:Georgia,serif; font-size:34px; font-weight:400; letter-spacing:-.04em; margin:30px 0 12px; }
+.card p { line-height:1.6; color:#53635a; max-width:300px; margin:0; }
+footer { background:var(--ink); color:var(--paper); padding:70px 0 30px; }
+.footer-main { display:flex; justify-content:space-between; gap:30px; align-items:end; padding-bottom:65px; }
+.footer-main h2 { font-family:Georgia,serif; font-weight:400; font-size:clamp(44px,6vw,80px); letter-spacing:-.055em; line-height:1; margin:18px 0 0; }
+.footer-main p { max-width:300px; color:#b9cabe; line-height:1.6; }
+.footer-bottom { border-top:1px solid #53685c; padding-top:22px; display:flex; justify-content:space-between; gap:20px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:#b9cabe; }
+@media (max-width:800px) { .hero { grid-template-columns:1fr; } .hero-copy { padding:70px 0; } .hero-art { min-height:450px; } .section-head { grid-template-columns:1fr; } .row { grid-template-columns:45px 1fr 30px; } .row p { grid-column:2; grid-row:2; } .arrow { grid-column:3; grid-row:1; } .cards { grid-template-columns:1fr; } .card { min-height:230px; } .footer-main { display:block; } }
+@media (max-width:480px) { .wrap { width:calc(100% - 36px); } .topbar { align-items:flex-start; } nav { gap:12px; } .hero-art { min-height:350px; } section.content { padding:75px 0; } .footer-bottom { flex-direction:column; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media (min-width:801px) { .cards { grid-template-columns:repeat(6,1fr); } .card { grid-column:span 2; } .card:nth-child(n+4) { grid-column:span 3; } }
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+<a class="brand" href="#top"><span class="mark">AV</span><span>Albin Varghese<br>Software / AI</span></a>
+<nav aria-label="Main navigation"><a href="#focus">Focus</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="top">
+<div class="wrap">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-copy">
+<div class="eyebrow">Albin Varghese / Software engineer</div>
+<h1 id="hero-title">Ideas, built<br><em>with intent.</em></h1>
+<p class="lead">Software engineer at LTM with project experience across C#, Java, Python and AI-enabled applications. From scheduling systems to forecasting, I build practical software.</p>
+<a class="button" href="#work">Explore the work <span aria-hidden="true">&darr;</span></a>
+</div>
+<div class="hero-art" aria-label="An abstract map of three areas: .NET, Python and AI">
+<div class="orbit"><div class="core">AV</div><span class="tag one">01 / .NET</span><span class="tag two">02 / Python</span><span class="tag three">03 / AI</span></div>
+<div class="art-note">A map of practice<br>01 &mdash; 03</div>
+</div>
+</section>
+<div class="ribbon"><span>Software engineering</span><span>Python</span><span>Artificial intelligence</span><span>Bengaluru, India</span></div>
+<section class="content" id="focus">
+<div class="section-head"><div class="eyebrow">01 / Areas of focus</div><h2>One practice,<br><em>many tools.</em></h2></div>
+<div class="rows">
+<article class="row"><span class="number">01 /</span><h3>Applications</h3><p>C#, ASP.NET Core, .NET 10, Entity Framework Core, Java and Spring Boot. REST APIs, JWT, role-based access, email OTP and SMTP.</p><span class="arrow" aria-hidden="true">&bull;</span></article>
+<article class="row"><span class="number">02 /</span><h3>Interfaces</h3><p>Angular, TypeScript, React, JavaScript, HTML5, CSS3 and Bootstrap, with MySQL and PostgreSQL for persistence.</p><span class="arrow" aria-hidden="true">&bull;</span></article>
+<article class="row"><span class="number">03 /</span><h3>AI &amp; Python</h3><p>Python, FastAPI, LangChain, Google Gemini, generative AI and prompt engineering. Pandas, NumPy and Statsmodels for data work.</p><span class="arrow" aria-hidden="true">&bull;</span></article>
+<article class="row"><span class="number">04 /</span><h3>Forecasting</h3><p>ARIMA, SARIMA, ACF/PACF and stationarity testing, with Scikit-learn, Streamlit, GitHub and GitHub Copilot.</p><span class="arrow" aria-hidden="true">&bull;</span></article>
+</div>
+</section>
+</div>
+<section class="work content" id="work">
+<div class="wrap">
+<div class="section-head"><div class="eyebrow">02 / Selected projects</div><h2>Let the work<br><em>tell the story.</em></h2></div>
+<div class="cards">
+<article class="card"><small>01 / .NET &middot; 2026</small><div><h3>ClassSync</h3><p>A global student and class scheduling platform for teachers. Built C# and ASP.NET Core services, an Angular interface and PostgreSQL persistence; added JWT, email OTP, CORS, rate limiting and role-based access.</p></div></article>
+<article class="card"><small>02 / Java &middot; Jan&ndash;Feb 2026</small><div><h3>Medical Appointment Booking</h3><p>A healthcare appointment system for patients, doctors and administrators. Built Spring Boot services, an Angular frontend, JWT authentication and role-based access, with MySQL, REST APIs and SMTP notifications.</p></div></article>
+<article class="card"><small>03 / AI &middot; 2026</small><div><h3>LectureMind</h3><p>An AI-powered lecture note manager for organizing, improving and retrieving notes. Built Python and FastAPI services integrating Gemini via LangChain, with a React frontend and MySQL. Prompting expands short notes into explanations.</p></div></article>
+<article class="card"><small>04 / Forecasting &middot; 2026</small><div><h3>ClaimCast</h3><p>Forecasted insurance claim volumes and expenses using historical ICICI Lombard data, ARIMA and SARIMA. Evaluated with MAE, RMSE, MAPE and WAPE. A simulation explored targets of 12% cost reduction, 2% revenue growth and 40% projected profit growth.</p></div></article>
+<article class="card"><small>05 / Forecasting &middot; 2026</small><div><h3>Airline passenger demand</h3><p>Analyzed historical airline data with preprocessing, seasonal decomposition and ARIMA/SARIMA. In the project evaluation, SARIMA achieved approximately 28% lower MAE and 38% lower RMSE than ARIMA.</p></div></article>
+</div>
+</div>
+</section>
+<section class="content" id="journey">
+<div class="wrap">
+<div class="section-head"><div class="eyebrow">03 / Experience &amp; education</div><h2>The path<br><em>so far.</em></h2></div>
+<div class="rows">
+<article class="row"><span class="number">01 /</span><h3>LTM</h3>
+<p><strong>Software Engineer</strong> &middot; Feb 2026&ndash;Present<br><strong>Graduate Apprentice</strong> &middot; Nov 2025&ndash;Feb 2026</p><span class="arrow" aria-hidden="true">&bull;</span></article>
+<article class="row"><span class="number">02 /</span><h3>MCA</h3>
+<p>Amal Jyothi College of Engineering, Kottayam, Kerala<br>Sep 2023&ndash;Apr 2025 &middot; CGPA 8.77</p><span class="arrow" aria-hidden="true">&bull;</span></article>
+<article class="row"><span class="number">03 /</span><h3>BSc</h3>
+<p>Computer Science, Mary Matha Arts and Science College, Wayanad, Kerala<br>Jun 2019&ndash;Apr 2022 &middot; CGPA 7.00</p><span class="arrow" aria-hidden="true">&bull;</span></article>
+<article class="row"><span class="number">04 /</span><h3>Credentials</h3>
+<p>Java Full Stack Training &mdash; LTM, Feb 2026<br>Build .NET applications with C# &mdash; Microsoft, Aug 2026<br>Microsoft Certified: Azure Fundamentals (AZ-900)<br>The Joy of Computing Using Python &mdash; NPTEL</p><span class="arrow" aria-hidden="true">&bull;</span></article>
+</div>
+</div>
+</section>
+</main>
+<footer id="contact">
+<div class="wrap">
+<div class="footer-main">
+<div>
+<div class="eyebrow">04 / Contact</div>
+<h2>Let's<br><em>connect.</em></h2>
+</div>
+<p>Bengaluru, India<br><a href="mailto:albin.varghese@ltm.com">albin.varghese@ltm.com</a><br><a href="https://linkedin.com/in/albinvarghes">LinkedIn &nearr;</a></p>
+</div>
+<div class="footer-bottom">
+<span>Albin Varghese</span><span>Software / AI</span>
+<a href="#">Back to top &uarr;</a>
+</div>
+</div>
+</footer>
+</body>
+</html>
